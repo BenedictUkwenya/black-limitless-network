@@ -60,7 +60,9 @@
       try {
         await submitNetworkApplication(payload);
         btn.value = 'Application Submitted!';
-        alert('Thank you! Your application has been submitted successfully.');
+        alert(
+          'Thank you! Your application was submitted.\n\nNext: our team reviews it. If approved, you get an invite to the Black Limitless app. Membership interest is not charged here — you pay for Student / Member / VIP inside the app after you sign in.'
+        );
         form.reset();
         setTimeout(function () {
           btn.value = 'Submit Application';
