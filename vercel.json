@@ -6,8 +6,12 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/ref/:code", "destination": "/ref.html?code=:code" }
+  "redirects": [
+    {
+      "source": "/ref/:code",
+      "destination": "/ref?code=:code",
+      "permanent": false
+    }
   ],
   "headers": [
     {
