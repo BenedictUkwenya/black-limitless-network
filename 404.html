@@ -11,7 +11,7 @@
       var idx = parts.map(function (p) { return p.toLowerCase(); }).indexOf('ref');
       if (idx >= 0 && parts[idx + 1]) {
         var code = encodeURIComponent(parts[idx + 1]);
-        window.location.replace('/ref.html?code=' + code);
+        window.location.replace('/ref?code=' + code);
         return;
       }
       // Fall through to visible 404 below
