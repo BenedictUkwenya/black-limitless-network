@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build"
+    "build": "echo Static HTML site — served as-is on Vercel",
+    "preview": "vite preview"
   },
   "keywords": [
     "Black Limitless",

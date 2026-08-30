@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're invited | Black Limitless</title>
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --gold: #c9a227;
+      --gold-bright: #ffd700;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1a1608 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 0 40px rgba(201, 162, 39, 0.12);
+    }
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 15px; }
+    .code-box {
+      margin: 28px 0 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #0a0a0a;
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      text-align: center;
+    }
+    .code-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .code {
+      margin-top: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e8c547, #c9a227, #8b6914);
+      color: #111;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .hint { margin-top: 18px; font-size: 13px; text-align: center; }
+    .hint strong { color: var(--text); }
+    .hidden { display: none !important; }
+    a.inline { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="card" id="invite-card">
+    <p class="brand">Black Limitless</p>
+    <h1>You're invited</h1>
+    <p>
+      A friend shared Black Limitless with you. Open the app and create your account —
+      your invite code will be ready.
+    </p>
+    <div class="code-box">
+      <div class="code-label">Your invite code</div>
+      <div class="code" id="code-display">—</div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" id="open-app" href="#">Open in Black Limitless</a>
+      <button class="btn btn-ghost" type="button" id="copy-btn">Copy invite code</button>
+    </div>
+    <p class="hint">
+      Don't have the app yet? Install Black Limitless, then enter code
+      <strong id="code-hint">—</strong> when you register.
+    </p>
+    <p class="hint"><a class="inline" href="/">Back to blacklimitless.com</a></p>
+  </main>
+
+  <main class="card hidden" id="missing-card">
+    <p class="brand">Black Limitless</p>
+    <h1>Invite not found</h1>
+    <p>This invite link is missing a code. Ask your friend to share their invite again from the app.</p>
+    <div class="actions" style="margin-top: 24px;">
+      <a class="btn btn-primary" href="/">Go to homepage</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      function codeFromLocation() {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('code') || params.get('ref') || '').trim();
+        if (q) return q.toUpperCase();
+        var path = (window.location.pathname || '').replace(/\/+$/, '');
+        var parts = path.split('/').filter(Boolean);
+        var idx = parts.map(function (p) { return p.toLowerCase(); }).indexOf('ref');
+        if (idx >= 0 && parts[idx + 1] && parts[idx + 1].toLowerCase() !== 'index.html') {
+          return decodeURIComponent(parts[idx + 1]).toUpperCase();
+        }
+        // /ref.html used as path file — no code in path
+        return '';
+      }
+
+      var code = codeFromLocation();
+      var invite = document.getElementById('invite-card');
+      var missing = document.getElementById('missing-card');
+
+      if (!code) {
+        invite.classList.add('hidden');
+        missing.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('code-display').textContent = code;
+      document.getElementById('code-hint').textContent = code;
+      document.getElementById('open-app').href = 'blacklimitless://ref/' + encodeURIComponent(code);
+
+      document.getElementById('copy-btn').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            document.getElementById('copy-btn').textContent = 'Copied!';
+          });
+        } else {
+          window.prompt('Copy this code', code);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
