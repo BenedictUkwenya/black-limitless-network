@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A deal for you | Black Limitless</title>
+  <link rel="icon" type="image/png" href="logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --gold: #c9a227;
+      --gold-bright: #ffd700;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1a1608 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 0 40px rgba(201, 162, 39, 0.12);
+    }
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 15px; }
+    .code-box {
+      margin: 28px 0 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #0a0a0a;
+      border: 1px solid rgba(201, 162, 39, 0.25);
+      text-align: center;
+    }
+    .code-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .code {
+      margin-top: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e8c547, #c9a227, #8b6914);
+      color: #111;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .hint { margin-top: 18px; font-size: 13px; text-align: center; }
+    .hint strong { color: var(--text); }
+    .hidden { display: none !important; }
+    a.inline { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main class="card" id="deal-card">
+    <p class="brand">Black Limitless</p>
+    <h1>A member shared a deal with you</h1>
+    <p>
+      Black Limitless deals are for members. Open the deal in the app to see the offer
+      and redeem it.
+    </p>
+    <div class="actions" style="margin-top: 28px;">
+      <a class="btn btn-primary" id="open-app" href="#">Open the deal in Black Limitless</a>
+      <a class="btn btn-ghost" href="/membership">See what membership includes</a>
+    </div>
+    <p class="hint">
+      Don't have the app yet? Install Black Limitless and create your account,
+      then find this deal on the Deals tab.
+    </p>
+    <p class="hint"><a class="inline" href="/">Back to blacklimitless.com</a></p>
+  </main>
+
+  <main class="card hidden" id="missing-card">
+    <p class="brand">Black Limitless</p>
+    <h1>Deal not found</h1>
+    <p>This link is missing the deal. Ask your friend to share it again from the app.</p>
+    <div class="actions" style="margin-top: 24px;">
+      <a class="btn btn-primary" href="/">Go to homepage</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // /deal/<id> redirects here as /deal?id=<id> (vercel.json). Deal ids are UUIDs.
+      var id = (new URLSearchParams(window.location.search).get('id') || '').trim();
+      if (!/^[0-9a-fA-F-]{8,64}$/.test(id)) {
+        document.getElementById('deal-card').classList.add('hidden');
+        document.getElementById('missing-card').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('open-app').href = 'blacklimitless://deal/' + encodeURIComponent(id);
+    })();
+  </script>
+</body>
+</html>

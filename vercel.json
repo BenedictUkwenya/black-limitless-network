@@ -13,6 +13,11 @@
       "permanent": false
     },
     {
+      "source": "/deal/:id",
+      "destination": "/deal?id=:id",
+      "permanent": false
+    },
+    {
       "source": "/terms",
       "destination": "/Termsofservice",
       "permanent": false
